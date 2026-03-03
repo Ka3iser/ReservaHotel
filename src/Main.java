@@ -1,15 +1,141 @@
+import com.entity.Hospede;
+
+import java.awt.*;
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        //-cadastrar reservas
+        //-listar hospedes
+        //-buscar reserva por nome do hospede
+        //-ordenar reservas pelo número de dias(ordem decrescente)
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        //Armazenamento
+        //	-utilizar vetor fixo para reservas (capacidade de 10 reservas)
+        //	-controlar a quantidade de reservas com um contador
+        //	-caso ja tenha atingido o limite, informar que está cheio.
+
+        Scanner input = new Scanner(System.in);
+        int escolha;
+        int contador = 0;
+
+        Hospede[] hospede = new Hospede[50];
+
+        Menu();
+
+            if (escolha == 1) {
+                Hospede novoHospede = Cadastro();
+                hospede[contador] = novoHospede;
+                contador++;
+            }
+    }
+    public static void Menu() {
+
+        Scanner input = new Scanner(System.in);
+        int escolha;
+
+        do {
+            System.out.println("Seja bem-vindo ao Hotel EBAC");
+            System.out.println("Escolha uma das opções abaixo para continuar:");
+            System.out.println("1- Nova reserva");
+            System.out.println("2- Listar reservas");
+            System.out.println("3- Buscar reserva");
+            System.out.println("4- Ordenar reserva por quantidade de dias");
+            System.out.println("5 - Sair do programa");
+
+            escolha = input.nextByte();
+            if (escolha == 5) {
+                System.out.println("Você escolheu sair do programa");
+                break;
+            }
+        }while(escolha > 5 || escolha < 1);
+    }
+    public static Hospede Cadastro(){
+        //-cadastro de reserva
+        //	-ler os dados via scanner
+        //	-nome do hóspede ok
+        //	-tipo do quarto(standard, luxo, presidencial) ok
+        //	-quantos dias ok
+        //	-valor da diaria ok
+        //	-perguntar se confirma a compra Sim/não
+        Scanner input = new Scanner(System.in);
+        String nome;
+        int tipoQuarto;
+        int dias;
+        double valorTotal;
+        int confirmar;
+
+        Hospede hospede = new Hospede();
+
+        do {
+            System.out.println("Digite seu nome: ");
+            hospede.setNome(input.next());
+            System.out.println("Qual quarto você gostaria de adquirir?");
+            System.out.println("1- Standard");
+            System.out.println("2- Luxo");
+            System.out.println("3- Presidencial");
+
+            hospede.setTipoQuarto(input.nextInt());
+            tipoQuarto = hospede.getTipoQuarto();
+        }while(tipoQuarto > 3 || tipoQuarto < 1);
+
+        if (tipoQuarto == 1){
+            System.out.println("Quantos dias você deseja?");
+            System.out.println("Valor da diaria R$ 57,80");
+            hospede.setDias(input.nextInt());
+            dias = hospede.getDias();
+
+            hospede.setValorTotal(dias * 57.80);
+            valorTotal = hospede.getValorTotal();
+            System.out.println("o valor total ficou : " + valorTotal);
         }
+        else if (tipoQuarto == 2){
+            System.out.println("Quantos dias você deseja?");
+            System.out.println("Valor da diaria R$ 137,97");
+            dias = input.nextInt();
+
+            hospede.setValorTotal(dias * 137.97);
+            valorTotal = hospede.getValorTotal();
+            System.out.println("o valor total ficou : " + valorTotal);
+        }
+        else{
+            System.out.println("Quantos dias você deseja?");
+            System.out.println("Valor da diaria R$ 348,70");
+            dias = input.nextInt();
+
+            hospede.setValorTotal(dias * 348.70);
+            valorTotal = hospede.getValorTotal();
+            System.out.println("o valor total ficou : " + valorTotal);
+        }
+
+        do {
+            System.out.println("Você confirma sua reserva?");
+            System.out.println("1 - Sim");
+            System.out.println("2 - Não");
+            confirmar = input.nextInt();
+            if (confirmar == 1){
+                System.out.println("Parabéns sua reserva foi realizada com sucesso!");
+                break;
+            } else if (confirmar == 2){
+                System.out.println("Tudo bem, muito obrigado por utilizar nosso serviço!");
+                break;
+            }
+        }while(true);
+
+        return hospede;
+    }
+    public void Listagem(){
+        //Listagem
+        //	-listar todos os hóspedes cadastrados, exibindo: nome, tipo do quarto, dias, valor total
+    }
+    public void Busca(){
+        //Busca
+        //	-buscar por parte do nome do hóspede(sem diferenciar maiusculas e minusculas)
+    }
+    public void Ordenacao(){
+        //ordenação
+        //	-ordenar o vetor de reservas com base na quantidade de dias (decrescente)
     }
 }
