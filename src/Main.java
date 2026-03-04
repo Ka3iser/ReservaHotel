@@ -3,6 +3,11 @@ import com.entity.Hospede;
 import java.util.Scanner;
 
 public class Main {
+
+    private static Hospede[] hospedes = new Hospede[50];
+
+    private static int Contador = 0;
+
     public static void main(String[] args) {
         //-cadastrar reservas
         //-listar hospedes
@@ -12,17 +17,9 @@ public class Main {
         //Armazenamento
         //	-utilizar vetor fixo para reservas (capacidade de 10 reservas)
         //	-controlar a quantidade de reservas com um contador
-        //	-caso ja tenha atingido o limite, informar que está cheio.
-
-        Scanner input = new Scanner(System.in);
-        int escolha;
-        int contador = 0;
-
-        Hospede[] hospede = new Hospede[50];
+        //	-caso ja tenha atingido o limite, informar que está cheio
 
         Menu();
-
-
     }
     public static void Menu() {
 
@@ -62,22 +59,21 @@ public class Main {
             }
         }while(opcao != 0);
 
+        input.close();
     }
-
     public static void Cadastro(){
-        //-cadastro de reserva
-        //	-ler os dados via scanner
-        //	-nome do hóspede ok
-        //	-tipo do quarto(standard, luxo, presidencial) ok
-        //	-quantos dias ok
-        //	-valor da diaria ok
-        //	-perguntar se confirma a compra Sim/não
         Scanner input = new Scanner(System.in);
         String nome;
         int tipoQuarto;
         int dias;
         double valorTotal;
         int confirmar;
+
+        if (Contador >= hospedes.length) {
+            System.out.println("Estamos lotados no momento, por favor tente novamente mais tarde!");
+
+            return;
+        }
 
         Hospede hospede = new Hospede();
 
@@ -106,7 +102,8 @@ public class Main {
         else if (tipoQuarto == 2){
             System.out.println("Quantos dias você deseja?");
             System.out.println("Valor da diaria R$ 137,97");
-            dias = input.nextInt();
+            hospede.setDias(input.nextInt());
+            dias = hospede.getDias();
 
             hospede.setValorTotal(dias * 137.97);
             valorTotal = hospede.getValorTotal();
@@ -115,7 +112,8 @@ public class Main {
         else{
             System.out.println("Quantos dias você deseja?");
             System.out.println("Valor da diaria R$ 348,70");
-            dias = input.nextInt();
+            hospede.setDias(input.nextInt());
+            dias = hospede.getDias();
 
             hospede.setValorTotal(dias * 348.70);
             valorTotal = hospede.getValorTotal();
@@ -128,6 +126,8 @@ public class Main {
             System.out.println("2 - Não");
             confirmar = input.nextInt();
             if (confirmar == 1){
+                hospedes[Contador] = hospede;
+                Contador++;
                 System.out.println("Parabéns sua reserva foi realizada com sucesso!");
                 break;
             } else if (confirmar == 2){
@@ -136,10 +136,32 @@ public class Main {
             }
         }while(true);
 
+
     }
     public static void Listagem(){
         //Listagem
         //	-listar todos os hóspedes cadastrados, exibindo: nome, tipo do quarto, dias, valor total
+
+        if(Contador == 0){
+            System.out.println("Nenhuma reserva cadastrada.");
+            return;
+        }
+
+        for(int i = 0; i < Contador; i++){
+            System.out.println("Hospede " + (i + 1) + ":");
+            System.out.println(hospedes[i].getNome());
+            if (hospedes[i].getTipoQuarto() == 1){
+                System.out.println("Standard");
+            }
+            else if (hospedes[i].getTipoQuarto() == 2){
+                System.out.println("Luxo");
+            }
+            else{
+                System.out.println("Presidencial");
+            }
+            System.out.println(hospedes[i].getDias());
+            System.out.println(hospedes[i].getValorTotal());
+        }
     }
     public static void Busca(){
         //Busca
