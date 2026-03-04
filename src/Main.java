@@ -1,10 +1,7 @@
 import com.entity.Hospede;
 
-import java.awt.*;
 import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         //-cadastrar reservas
@@ -25,16 +22,12 @@ public class Main {
 
         Menu();
 
-            if (escolha == 1) {
-                Hospede novoHospede = Cadastro();
-                hospede[contador] = novoHospede;
-                contador++;
-            }
+
     }
     public static void Menu() {
 
         Scanner input = new Scanner(System.in);
-        int escolha;
+        int opcao;
 
         do {
             System.out.println("Seja bem-vindo ao Hotel EBAC");
@@ -45,14 +38,33 @@ public class Main {
             System.out.println("4- Ordenar reserva por quantidade de dias");
             System.out.println("5 - Sair do programa");
 
-            escolha = input.nextByte();
-            if (escolha == 5) {
-                System.out.println("Você escolheu sair do programa");
-                break;
+            opcao = input.nextInt();
+            input.nextLine();
+
+            switch (opcao) {
+                case 1:
+                    Cadastro();
+                    break;
+                case 2:
+                    Listagem();
+                    break;
+                case 3:
+                    Busca();
+                    break;
+                case 4:
+                    Ordenacao();
+                    break;
+                case 5:
+                    System.out.println("Saindo do sistema");
+                    break;
+                    default:
+                        System.out.println("opção invalida! tente novamente");
             }
-        }while(escolha > 5 || escolha < 1);
+        }while(opcao != 0);
+
     }
-    public static Hospede Cadastro(){
+
+    public static void Cadastro(){
         //-cadastro de reserva
         //	-ler os dados via scanner
         //	-nome do hóspede ok
@@ -124,17 +136,16 @@ public class Main {
             }
         }while(true);
 
-        return hospede;
     }
-    public void Listagem(){
+    public static void Listagem(){
         //Listagem
         //	-listar todos os hóspedes cadastrados, exibindo: nome, tipo do quarto, dias, valor total
     }
-    public void Busca(){
+    public static void Busca(){
         //Busca
         //	-buscar por parte do nome do hóspede(sem diferenciar maiusculas e minusculas)
     }
-    public void Ordenacao(){
+    public static void Ordenacao(){
         //ordenação
         //	-ordenar o vetor de reservas com base na quantidade de dias (decrescente)
     }
