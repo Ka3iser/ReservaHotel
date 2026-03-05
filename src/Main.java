@@ -159,13 +159,14 @@ public class Main {
     public static void Busca(){
         Scanner input = new Scanner(System.in);
         String nome;
+        Boolean encontrado = false;
 
         System.out.println("Digite o nome do hóspede: ");
         nome = input.nextLine();
 
         System.out.println("---------------------------");
 
-        for (int i = 1; i <= Contador; i++){
+        for (int i = 0; i <= Contador; i++){
             if (hospedes[i].getNome().equals(nome)){
                 System.out.println("Hospede " + (i+1) + ": ");
                 System.out.println(hospedes[i].getNome());
@@ -181,11 +182,12 @@ public class Main {
                 System.out.println("Dias: " + hospedes[i].getDias());
                 System.out.println("Valor total: " + hospedes[i].getValorTotal());
                 System.out.println("---------------------------");
+                encontrado = true;
                 break;
-            }else {
-                System.out.println("Nenhum hospede com esse nome foi encontrado.");
             }
-
+        }
+        if (!encontrado){
+            System.out.println("Nenhum hospede com esse nome foi encontrado");
         }
     }
     public static void Ordenacao(){
