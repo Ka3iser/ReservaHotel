@@ -25,8 +25,11 @@ public class Hospede {
         return dias;
     }
 
-    public void setDias(int dias) {
+    public void setDias(int dias) throws Exception{
         this.dias = dias;
+        if(dias < 1){
+            throw new Exception("Você não pode adicionar menos de 1 dia");
+        }
     }
 
     public double getValorTotal() {

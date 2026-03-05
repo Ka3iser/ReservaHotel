@@ -8,10 +8,10 @@ public class Main {
 
     private static int Contador = 0;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         Menu();
     }
-    public static void Menu() {
+    public static void Menu() throws Exception {
         Scanner input = new Scanner(System.in);
         int opcao;
 
@@ -50,7 +50,7 @@ public class Main {
 
         input.close();
     }
-    public static void Cadastro(){
+    public static void Cadastro() throws Exception {
         Scanner input = new Scanner(System.in);
         String nome;
         int tipoQuarto;
@@ -159,7 +159,7 @@ public class Main {
     public static void Busca(){
         Scanner input = new Scanner(System.in);
         String nome;
-        Boolean encontrado = false;
+        boolean encontrado = false;
 
         System.out.println("Digite o nome do hóspede: ");
         nome = input.nextLine();
