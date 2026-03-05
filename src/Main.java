@@ -4,25 +4,14 @@ import java.util.Scanner;
 
 public class Main {
 
-    private static Hospede[] hospedes = new Hospede[50];
+    private static Hospede[] hospedes = new Hospede[10];
 
     private static int Contador = 0;
 
     public static void main(String[] args) {
-        //-cadastrar reservas
-        //-listar hospedes
-        //-buscar reserva por nome do hospede
-        //-ordenar reservas pelo número de dias(ordem decrescente)
-
-        //Armazenamento
-        //	-utilizar vetor fixo para reservas (capacidade de 10 reservas)
-        //	-controlar a quantidade de reservas com um contador
-        //	-caso ja tenha atingido o limite, informar que está cheio
-
         Menu();
     }
     public static void Menu() {
-
         Scanner input = new Scanner(System.in);
         int opcao;
 
@@ -57,7 +46,7 @@ public class Main {
                     default:
                         System.out.println("opção invalida! tente novamente");
             }
-        }while(opcao != 0);
+        }while(opcao != 5);
 
         input.close();
     }
@@ -71,7 +60,7 @@ public class Main {
 
         if (Contador >= hospedes.length) {
             System.out.println("Estamos lotados no momento, por favor tente novamente mais tarde!");
-
+            System.out.println("---------------------------");
             return;
         }
 
@@ -80,12 +69,14 @@ public class Main {
         do {
             System.out.println("Digite seu nome: ");
             hospede.setNome(input.next());
+            System.out.println("---------------------------");
             System.out.println("Qual quarto você gostaria de adquirir?");
             System.out.println("1- Standard");
             System.out.println("2- Luxo");
             System.out.println("3- Presidencial");
 
             hospede.setTipoQuarto(input.nextInt());
+            System.out.println("---------------------------");
             tipoQuarto = hospede.getTipoQuarto();
         }while(tipoQuarto > 3 || tipoQuarto < 1);
 
@@ -94,30 +85,33 @@ public class Main {
             System.out.println("Valor da diaria R$ 57,80");
             hospede.setDias(input.nextInt());
             dias = hospede.getDias();
-
+            System.out.println("---------------------------");
             hospede.setValorTotal(dias * 57.80);
             valorTotal = hospede.getValorTotal();
             System.out.println("o valor total ficou : " + valorTotal);
+            System.out.println("---------------------------");
         }
         else if (tipoQuarto == 2){
             System.out.println("Quantos dias você deseja?");
             System.out.println("Valor da diaria R$ 137,97");
             hospede.setDias(input.nextInt());
             dias = hospede.getDias();
-
+            System.out.println("---------------------------");
             hospede.setValorTotal(dias * 137.97);
             valorTotal = hospede.getValorTotal();
             System.out.println("o valor total ficou : " + valorTotal);
+            System.out.println("---------------------------");
         }
         else{
             System.out.println("Quantos dias você deseja?");
             System.out.println("Valor da diaria R$ 348,70");
             hospede.setDias(input.nextInt());
             dias = hospede.getDias();
-
+            System.out.println("---------------------------");
             hospede.setValorTotal(dias * 348.70);
             valorTotal = hospede.getValorTotal();
             System.out.println("o valor total ficou : " + valorTotal);
+            System.out.println("---------------------------");
         }
 
         do {
@@ -129,19 +123,16 @@ public class Main {
                 hospedes[Contador] = hospede;
                 Contador++;
                 System.out.println("Parabéns sua reserva foi realizada com sucesso!");
+                System.out.println("---------------------------");
                 break;
             } else if (confirmar == 2){
                 System.out.println("Tudo bem, muito obrigado por utilizar nosso serviço!");
+                System.out.println("---------------------------");
                 break;
             }
         }while(true);
-
-
     }
     public static void Listagem(){
-        //Listagem
-        //	-listar todos os hóspedes cadastrados, exibindo: nome, tipo do quarto, dias, valor total
-
         if(Contador == 0){
             System.out.println("Nenhuma reserva cadastrada.");
             return;
@@ -151,24 +142,66 @@ public class Main {
             System.out.println("Hospede " + (i + 1) + ":");
             System.out.println(hospedes[i].getNome());
             if (hospedes[i].getTipoQuarto() == 1){
-                System.out.println("Standard");
+                System.out.println("Tipo do quarto: Standard");
             }
             else if (hospedes[i].getTipoQuarto() == 2){
-                System.out.println("Luxo");
+                System.out.println("Tipo do quarto: Luxo");
             }
             else{
-                System.out.println("Presidencial");
+                System.out.println("Tipo do quarto: Presidencial");
             }
-            System.out.println(hospedes[i].getDias());
-            System.out.println(hospedes[i].getValorTotal());
+            System.out.println("Dias: " + hospedes[i].getDias());
+            System.out.println("Valor total: " + hospedes[i].getValorTotal());
+
+            System.out.println("------------------");
         }
     }
     public static void Busca(){
-        //Busca
-        //	-buscar por parte do nome do hóspede(sem diferenciar maiusculas e minusculas)
+        Scanner input = new Scanner(System.in);
+        String nome;
+
+        System.out.println("Digite o nome do hóspede: ");
+        nome = input.nextLine();
+
+        System.out.println("---------------------------");
+
+        for (int i = 1; i <= Contador; i++){
+            if (hospedes[i].getNome().equals(nome)){
+                System.out.println("Hospede " + (i+1) + ": ");
+                System.out.println(hospedes[i].getNome());
+                if (hospedes[i].getTipoQuarto() == 1){
+                    System.out.println("Tipo do quarto: Standard");
+                }
+                else if (hospedes[i].getTipoQuarto() == 2){
+                    System.out.println("Tipo do quarto: Luxo");
+                }
+                else{
+                    System.out.println("Tipo do quarto: Presidencial");
+                }
+                System.out.println("Dias: " + hospedes[i].getDias());
+                System.out.println("Valor total: " + hospedes[i].getValorTotal());
+                System.out.println("---------------------------");
+                break;
+            }else {
+                System.out.println("Nenhum hospede com esse nome foi encontrado.");
+            }
+
+        }
     }
     public static void Ordenacao(){
-        //ordenação
-        //	-ordenar o vetor de reservas com base na quantidade de dias (decrescente)
+        for (int i = 0; i < hospedes.length - 1; i++) {
+            for (int j = 0; j < hospedes.length - 1 - i; j++) {
+                if (hospedes[j] == null || hospedes[j + 1] == null) {
+                    continue;
+                }
+                if (hospedes[j].getDias() < hospedes[j + 1].getDias()) {
+                    Hospede temp = hospedes[j];
+                    hospedes[j] = hospedes[j + 1];
+                    hospedes[j + 1] = temp;
+                }
+            }
+
+        }
+        Listagem();
     }
 }

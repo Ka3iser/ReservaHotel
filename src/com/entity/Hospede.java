@@ -1,16 +1,18 @@
 package com.entity;
 
+import java.util.Locale;
+
 public class Hospede {
     private String nome;
     private int tipoQuarto;
-    private int dias;
+    private int dias = 0;
     private double valorTotal;
 
     public String getNome() {
         return nome;
     }
     public void setNome(String nome) {
-        this.nome = nome;
+        this.nome = nome.toLowerCase(Locale.ROOT);
     }
     public int getTipoQuarto() {
         return tipoQuarto;
